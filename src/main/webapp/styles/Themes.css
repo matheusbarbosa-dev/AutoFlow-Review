@@ -1,0 +1,106 @@
+:root {
+  --bg-primary: #FFFAF6;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #BDBDBD;
+  --bg-muted-50: rgba(189, 189, 189, 0.5);
+
+  --text-primary: #171717;
+  --text-secondary: #1E1E1E;
+  --text-tertiary: #1D1B20;
+  --text-inverse: #FFFFFF;
+
+  --border-subtle: rgba(0, 0, 0, 0.15);
+  --border-default: #1E1E1E;
+
+  --color-success: #34C759;
+  --color-error: #B3261E;
+  --color-error-soft: #F3AFB0;
+
+  --black: #000000;
+  --white: #FFFFFF;
+
+  /*spacing*/
+  --space-0-2: 0.2rem;
+  --space-0-6: 0.6rem;
+  --space-0-8: 0.8rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-16: 4rem;
+
+  /*border radius*/
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-field: 1.2rem;
+
+  /*font size*/
+  --fs-2xs: 0.65rem;
+  --fs-xs: 0.75rem;
+  --fs-menu: 0.8rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.25rem;
+  --fs-2xl: 1.5rem;
+
+  /*font weight*/
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 900;
+
+  /*transition and scale*/
+  --scale-hover: 1.05;
+  --scale-active: 0.95;
+  --transition-base: all 0.2s ease-in-out;
+  --radius-full: 9999px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #0A0909;
+    --bg-surface: #111111;
+    --bg-muted: #BDBDBD;
+    --bg-muted-50: rgba(189, 189, 189, 0.5);
+
+    --text-primary: #FFFFFF;
+    --text-secondary: #F2F2F2;
+    --text-tertiary: #BCBCBC;
+    --text-inverse: #0A0909;
+
+    --border-subtle: rgba(242, 242, 242, 0.15);
+    --border-default: #F2F2F2;
+
+    --color-success: #34C759;
+    --color-error: #B3261E;
+    --color-error-soft: #F3AFB0;
+
+    --black: #000000;
+    --white: #FFFFFF;
+
+    --gray-100: #F2F2F2;
+    --gray-200: #BCBCBC;
+    --gray-300: #AAAAAA;
+    --gray-400: #898989;
+    --gray-500: #555252;
+    --gray-900: #171717;
+  }
+  .invert-dark {
+  filter: invert(100);
+}
+}
+
+.font-inter {
+  font-family: "Inter", sans-serif;
+}
+
+.font-krona-one {
+  font-family: "Krona One", sans-serif;
+}

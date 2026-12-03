@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="../styles/Globals.css">
+    <link rel="stylesheet" href="../styles/pages/Dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Krona+One&display=swap" rel="stylesheet">
+    <title>AutoFlow</title>
+</head>
+<body class="flex">
+    <aside id="sidebar" class="flex flex-col items-center justify-start font-krona-one h-screen sidebar bg-primary text-inverse">
+        <img src="../assets/icons/brand.svg" alt="AutoFlow Logo" class="mb-8 sidebar-logo mt-4 invert-dark">
+        
+        <nav class="flex flex-col items-center justify-between h-screen w-full">
+            <ol class="flex flex-col items-center justify-start  w-full">
+                <a href="./Dashboard.html" class="flex items-center  selected justify-start gap-2 ">
+                    <img src="../assets/icons/dashboard.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>DASHBOARD</span>
+                </a>
+                <a href="./Order.html" class="flex items-center  justify-start gap-2">
+                    <img src="../assets/icons/Package.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>PEDIDOS</span>
+                </a>
+                <a href="./clients" class="flex items-center justify-start  gap-2">
+                    <img src="../assets/icons/clients.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>CLIENTES</span>
+                </a>
+                <a href="./Parts.html" class="flex items-center  justify-start gap-2">
+                    <img src="../assets/icons/Package.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>PEÇAS</span>
+                </a>
+                <a href="./Workers.html" class="flex items-center  justify-start gap-2">
+                    <img src="../assets/icons/groups.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>FUNCIONÁRIOS</span>
+                </a>
+            </ol>
+
+            <ol class="flex flex-col items-start justify-end w-full mb-4">
+                <span class="sidebar-config text-sm">Configurações</span>
+                <div class="flex items-center justify-start gap-2 mt-2 w-full sidebar-link">
+                    <a href="./Configuracao.html" class="flex flex-col items-start">
+                        <p data-field="username"></p>
+                        <span class="text-sm" data-field="last-login"></span>
+                    </a>
+                    <button type="button" class="flex items-center justify-center">
+                        <img src="../assets/icons/logout.svg" alt="Sair" class="sidebar-icon invert-dark">
+                    </button>
+                </div>
+            </ol>
+        </nav>
+    </aside>
+
+    <main class="dashboard flex flex-col gap-8 p-8 w-full h-screen overflow-y-auto font-inter text-primary">
+        <section class="grid grid-cols-4 gap-6">
+            <article class="card flex items-center gap-4 p-4 rounded-2xl">
+                <img src="../assets/icons/car.svg" alt="" class="invert-dark">
+                <div class="flex flex-col">
+                    <span class="muted">Pedidos Totais</span>
+                    <strong class="text-2xl font-bold font-krona-one" data-field="orders-total"></strong>
+                    <span class="trend" data-field="orders-trend"></span>
+                </div>
+            </article>
+            <article class="card flex items-center gap-4 p-4 rounded-2xl">
+                <img src="../assets/icons/check.svg" alt="" class="invert-dark">
+                <div class="flex flex-col">
+                    <span class="muted">Serviços concluídos</span>
+                    <strong class="text-2xl font-bold font-krona-one" data-field="done-total"></strong>
+                    <span class="trend" data-field="done-trend"></span>
+                </div>
+            </article>
+            <article class="card flex items-center gap-4 p-4 rounded-2xl">
+                <img src="../assets/icons/dollar.svg" alt="" class="invert-dark">
+                <div class="flex flex-col">
+                    <span class="muted">Lucro Total</span>
+                    <strong class="text-2xl font-bold font-krona-one" data-field="profit-total"></strong>
+                    <span class="trend" data-field="profit-trend"></span>
+                </div>
+            </article>
+            <article class="card flex items-center gap-4 p-4 rounded-2xl">
+                <img src="../assets/icons/Package.svg" alt="" class="invert-dark">
+                <div class="flex flex-col">
+                    <span class="muted">Peças em Estoque</span>
+                    <strong class="text-2xl font-bold font-krona-one" data-field="parts-total"></strong>
+                    <span class="muted">Itens</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="dashboard-row">
+            <article class="card flex flex-col gap-4 p-6 rounded-2xl">
+                <header class="flex items-center justify-between">
+                    <h2 class="flex items-center gap-3 text-xl font-bold font-krona-one">
+                        <img src="../assets/icons/clipboard.svg" alt="" class="invert-dark">
+                        Últimos Pedidos
+                    </h2>
+                    <a href="./Order.html" class="hover-scale flex items-center gap-2 text-sm font-bold font-krona-one">
+                        Ver todos
+                        <img src="../assets/icons/arrow-right.svg" alt="" class="invert-dark">
+                    </a>
+                </header>
+                <div class="table-wrapper rounded-2xl overflow-x-auto">
+                    <table class="orders-table w-full text-sm">
+                        <thead>
+                            <tr>
+                                <th>Nº Pedido</th>
+                                <th>Cliente</th>
+                                <th>Veículo</th>
+                                <th>Serviço</th>
+                                <th>Status</th>
+                                <th>Data</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-orders"></tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="card flex flex-col gap-4 p-6 rounded-2xl">
+                <h2 class="flex items-center gap-3 text-xl font-bold font-krona-one">
+                    <img src="../assets/icons/bolt.svg" alt="" class="invert-dark">
+                    Ações Rápidas
+                </h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="./Order.html" class="card hover-scale flex flex-col items-center justify-center gap-2 p-4 rounded-2xl text-center text-sm font-bold font-krona-one">
+                        <img src="../assets/icons/car.svg" alt="" class="invert-dark">
+                        Novo Pedido
+                    </a>
+                    <a href="./Order.html" class="card hover-scale flex flex-col items-center justify-center gap-2 p-4 rounded-2xl text-center text-sm font-bold font-krona-one">
+                        <img src="../assets/icons/search.svg" alt="" class="invert-dark">
+                        Consultar Pedido
+                    </a>
+                    <a href="./Parts.html" class="card hover-scale flex flex-col items-center justify-center gap-2 p-4 rounded-2xl text-center text-sm font-bold font-krona-one">
+                        <img src="../assets/icons/Package.svg" alt="" class="invert-dark">
+                        Consultar Estoque
+                    </a>
+                    <a href="./Workers.html" class="card hover-scale flex flex-col items-center justify-center gap-2 p-4 rounded-2xl text-center text-sm font-bold font-krona-one">
+                        <img src="../assets/icons/user-plus.svg" alt="" class="invert-dark">
+                        Cadastrar Funcionário
+                    </a>
+                </div>
+            </article>
+        </section>
+
+        <section class="dashboard-row">
+            <article class="card flex flex-col gap-4 p-6 rounded-2xl">
+                <h2 class="flex items-center gap-3 text-xl font-bold font-krona-one">
+                    <img src="../assets/icons/chart.svg" alt="" class="invert-dark">
+                    Resumo Financeiro
+                </h2>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="flex flex-col gap-2">
+                        <span class="text-sm font-semibold">Faturamento</span>
+                        <strong class="text-2xl font-bold font-krona-one" data-field="revenue-total"></strong>
+                        <span class="trend" data-field="revenue-trend"></span>
+                        <div id="chart-revenue" class="chart-container"></div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <span class="text-sm font-semibold">Lucro Líquido</span>
+                        <strong class="text-2xl font-bold font-krona-one" data-field="net-total"></strong>
+                        <span class="trend" data-field="net-trend"></span>
+                        <div id="chart-profit" class="chart-container"></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card flex flex-col gap-4 p-6 rounded-2xl">
+                <header class="flex items-center justify-between">
+                    <h2 class="flex items-center gap-3 text-xl font-bold font-krona-one">
+                        <img src="../assets/icons/Package.svg" alt="" class="invert-dark">
+                        Estoque em Baixa
+                    </h2>
+                    <a href="./Parts.html" class="hover-scale flex items-center gap-2 text-sm font-bold font-krona-one">
+                        Ver Estoque
+                        <img src="../assets/icons/arrow-right.svg" alt="" class="invert-dark">
+                    </a>
+                </header>
+                <ul id="low-stock" class="flex flex-col gap-4"></ul>
+            </article>
+        </section>
+    </main>
+    <script type="module" src="../scripts/pages/Dashboard.js"></script>
+</body>
+</html>

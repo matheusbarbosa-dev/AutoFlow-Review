@@ -1,0 +1,200 @@
+.form,
+.form * {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
+.form input,
+.form textarea,
+.form select,
+.form button {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+  width: 100%;
+}
+
+.form input::-webkit-outer-spin-button,
+.form input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.form input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.form input[type="search"]::-webkit-search-decoration,
+.form input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.form select {
+  background-image: none;
+}
+
+.form button {
+  cursor: pointer;
+}
+
+.login-form {
+  text-align: left;
+  width: 24%;
+  button {
+    font-weight: var(--fw-black);
+    width: 55%;
+    background-color: var(--black);
+    color: var(--text-inverse);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-field);
+    padding: var(--space-4);
+    margin-top: var(--space-4);
+  }
+  input {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-field);
+    padding: var(--space-4);
+    margin-bottom: var(--space-4);
+    font-weight: var(--fw-medium);
+    width: 350px;
+  }
+
+  fieldset {
+    font-weight: var(--fw-black);
+    position: relative;
+    border: none;
+    padding: 0;
+    margin: 0 0 var(--space-4) 0;
+
+    label {
+      width: 200px;
+      padding: var(--space-0-2);
+      background-color: var(--bg-primary);
+      z-index: 1;
+      position: absolute;
+      left: var(--space-4);
+      top: var(--space-4);
+      pointer-events: none;
+      color: var(--text-tertiary);
+    }
+
+    input:focus + label,
+    input:not(:placeholder-shown) + label,
+    &:hover label {
+      top: calc(var(--space-0-6) * -1);
+        width: 40px;
+      font-size: var(--fs-xs);
+      color: var(--text-primary);
+    }
+  }
+}
+@media (prefers-color-scheme: dark) {
+    .login-form {
+        button {
+            background-color: var(--white);
+            color: var(--text-inverse);
+        }
+    }
+}
+
+.field {
+    position: relative;
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    input,
+    textarea,
+    select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background: transparent;
+        outline: none;
+        box-shadow: none;
+        margin: 0;
+        font: inherit;
+        color: inherit;
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-field);
+        padding: var(--space-4);
+        font-weight: var(--fw-medium);
+        resize: none;
+    }
+    select option {
+        background-color: var(--bg-surface);
+    }
+    label {
+        position: absolute;
+        left: var(--space-4);
+        top: var(--space-4);
+        padding: var(--space-0-2);
+        background-color: var(--bg-surface);
+        font-weight: var(--fw-black);
+        color: var(--text-tertiary);
+        pointer-events: none;
+    }
+    input:focus + label,
+    input:not(:placeholder-shown) + label,
+    textarea:focus + label,
+    textarea:not(:placeholder-shown) + label,
+    &:hover label {
+        top: calc(var(--space-0-6) * -1);
+        font-size: var(--fs-xs);
+        color: var(--text-primary);
+    }
+}
+
+.btn-primary,
+.btn-outline {
+    font-weight: var(--fw-black);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-field);
+    padding: var(--space-4) var(--space-6);
+    text-decoration: none;
+    img {
+        width: var(--space-5);
+    }
+}
+
+.btn-primary {
+    background-color: var(--black);
+    color: var(--text-inverse);
+}
+
+.btn-outline {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+}
+
+.icon-inverse {
+    filter: invert(1);
+}
+
+@media (prefers-color-scheme: dark) {
+    .btn-primary {
+        background-color: var(--white);
+    }
+    .icon-inverse {
+        filter: none;
+    }
+}

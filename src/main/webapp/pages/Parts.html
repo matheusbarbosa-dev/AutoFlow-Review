@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="../styles/Globals.css">
+    <link rel="stylesheet" href="../styles/pages/Parts.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Krona+One&display=swap" rel="stylesheet">
+    <title>AutoFlow</title>
+</head>
+<body class="flex">
+    <aside id="sidebar" class="flex flex-col items-center justify-start font-krona-one h-screen sidebar bg-primary text-inverse">
+        <img src="../assets/icons/brand.svg" alt="AutoFlow Logo" class="mb-8 sidebar-logo mt-4 invert-dark">
+
+        <nav class="flex flex-col items-center justify-between h-screen w-full">
+            <ol class="flex flex-col items-center justify-start w-full">
+                <a href="./Dashboard.html" class="flex items-center justify-start gap-2 ">
+                    <img src="../assets/icons/dashboard.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>DASHBOARD</span>
+                </a>
+                <a href="./Order.html" class="flex items-center justify-start gap-2">
+                    <img src="../assets/icons/Package.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>PEDIDOS</span>
+                </a>
+                <a href="./Clients.html" class="flex items-center justify-start  gap-2">
+                    <img src="../assets/icons/clients.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>CLIENTES</span>
+                </a>
+                <a href="./Parts.html" class="flex items-center selected  justify-start gap-2">
+                    <img src="../assets/icons/Package.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>PEÇAS</span>
+                </a>
+                <a href="./Workers.html" class="flex items-center  justify-start gap-2">
+                    <img src="../assets/icons/groups.svg" alt="" class="sidebar-icon invert-dark">
+                    <span>FUNCIONÁRIOS</span>
+                </a>
+            </ol>
+
+            <ol class="flex flex-col items-start justify-end w-full mb-4">
+                <span class="sidebar-config text-sm">Configurações</span>
+                <div class="flex items-center justify-start gap-2 mt-2 w-full sidebar-link">
+                    <a href="./Configuracao.html" class="flex flex-col items-start">
+                        <p data-field="username"></p>
+                        <span class="text-sm" data-field="last-login"></span>
+                    </a>
+                    <button type="button" class="flex items-center justify-center">
+                        <img src="../assets/icons/logout.svg" alt="Sair" class="sidebar-icon invert-dark">
+                    </button>
+                </div>
+            </ol>
+        </nav>
+    </aside>
+
+    <main class="parts flex flex-col gap-6 p-8 w-full h-screen overflow-y-auto font-inter text-primary">
+        <div class="parts-layout grid gap-6 items-start">
+        <div class="flex flex-col gap-6">
+        <section class="toolbar grid gap-4">
+            <div class="search card flex items-center rounded-2xl px-4 gap-3">
+                <img src="../assets/icons/search.svg" alt="" class="invert-dark">
+                <input type="search" id="part-search" name="part-search" placeholder="Buscar peça...">
+            </div>
+            <div class="select card flex items-center rounded-2xl px-4 gap-3">
+                <select id="part-category" name="part-category">
+                    <option value="">Todas as categorias</option>
+                </select>
+                <img src="../assets/icons/chevron-down.svg" alt="" class="invert-dark">
+            </div>
+        </section>
+
+        <section class="card flex flex-col gap-4 p-6 rounded-2xl">
+            <div class="table-wrapper rounded-2xl overflow-x-auto">
+                <table class="parts-table w-full text-sm">
+                    <thead>
+                        <tr>
+                            <th>Imagem</th>
+                            <th>Nome da peça</th>
+                            <th>Categoria</th>
+                            <th>Quantidade</th>
+                            <th>Preço Unitário</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="parts-list"></tbody>
+                </table>
+            </div>
+            <div class="table-footer flex items-center justify-between">
+                <span id="parts-summary" class="text-sm font-semibold"></span>
+                <div id="parts-pagination" class="pagination flex items-center gap-2"></div>
+            </div>
+        </section>
+        </div>
+
+        <form id="part-form" class="card flex flex-col gap-4 p-6 rounded-2xl">
+                <h2 id="part-form-title" class="font-krona-one text-lg">Adicionar peça</h2>
+                <fieldset class="field">
+                    <input type="text" id="part-name" name="part-name" placeholder=" " required>
+                    <label for="part-name">Nome da peça *</label>
+                </fieldset>
+                <fieldset class="field field-select">
+                    <select id="part-form-category" name="part-form-category" required>
+                        <option value="" disabled selected>Selecione a categoria</option>
+                    </select>
+                    <label for="part-form-category">Categoria *</label>
+                    <img src="../assets/icons/chevron-down.svg" alt="" class="invert-dark">
+                </fieldset>
+                <fieldset class="field">
+                    <input type="number" id="part-quantity" name="part-quantity" min="0" step="1" placeholder=" " required>
+                    <label for="part-quantity">Quantidade *</label>
+                </fieldset>
+                <fieldset class="field">
+                    <input type="number" id="part-price" name="part-price" min="0" step="0.01" placeholder=" " required>
+                    <label for="part-price">Preço unitário *</label>
+                </fieldset>
+                <div class="flex gap-2">
+                    <button type="submit" class="btn-primary font-krona-one text-sm">SALVAR</button>
+                    <button type="button" id="part-cancel" class="btn-outline font-krona-one text-sm">CANCELAR</button>
+                </div>
+            </form>
+        </div>
+    </main>
+    <script type="module" src="../scripts/pages/Parts.js"></script>
+</body>
+</html>

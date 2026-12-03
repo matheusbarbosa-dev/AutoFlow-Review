@@ -1,0 +1,97 @@
+.sidebar {
+    width: 18.75rem;
+    flex: none;
+    padding: var(--space-4);
+    border-right: 1px solid var(--border-subtle);
+    .sidebar-logo {       
+        margin-top: var(--space-16);
+        margin-bottom: var(--space-16);
+        width: 70%;
+    }
+
+    a {
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-field);
+        padding: var(--space-0-8);
+        margin-bottom: var(--space-4);
+        width: 100%;
+        font-weight: var(--fw-black);
+        font-size: var(--fs-menu);
+        color: var(--text-primary);
+        text-decoration: none;
+    }
+
+    .sidebar-icon {
+        width: var(--space-6);
+    }
+
+    .selected {
+        background-color: var(--black);
+        color: var(--text-inverse);
+        img {
+            filter: invert(1);
+        }
+    }
+
+    .sidebar-config {
+        align-self: flex-start;
+        text-align: left;
+        font-size: var(--fs-2xs);
+        font-weight: var(--fw-black);
+        color: var(--text-primary);
+    }
+
+    .sidebar-link {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        a {
+            flex: 1;
+            width: auto;
+            margin-bottom: 0;
+            span {
+                font-size: var(--fs-2xs);
+            }
+        }
+        button {
+            flex: none;
+            width: auto;
+            font-weight: var(--fw-black);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-field);
+            padding: var(--space-0-8);
+        }
+    }
+
+button {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  
+  font: inherit;
+  color: inherit;
+  line-height: normal;
+  
+  cursor: pointer;
+  outline: none;
+
+  -webkit-tap-highlight-color: transparent;
+}
+}
+
+@media (prefers-color-scheme: dark) {
+    .sidebar {
+        .selected {
+            background-color: var(--white);
+            img {
+                filter: none;
+            }
+        }
+    }
+}
